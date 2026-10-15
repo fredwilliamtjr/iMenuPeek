@@ -20,6 +20,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         Notifier.requestAuthorizationOnce()
         Task { @MainActor in AppState.shared.start() }
         AppMenuAtCursor.shared.refresh()   // ⌘ + clique direito: menu do app no cursor (espera a Acessibilidade)
+        MenuBarLookController.shared.start()   // aparência da barra de menus (estilo e formato)
 
         let onboardingDone = UserDefaults.standard.bool(forKey: "onboardingDone")
         let enabled = Self.extensionEnabled()

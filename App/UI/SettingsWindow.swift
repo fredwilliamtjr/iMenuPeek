@@ -15,6 +15,9 @@ struct SettingsWindow: View {
             AppMenuTab()
                 .tabItem { Label(String(localized: "settings.tab.appMenu"), systemImage: "cursorarrow.click.2") }
                 .tag(SettingsTab.appMenu)
+            MenuBarLookTab()
+                .tabItem { Label(String(localized: "settings.tab.menuBarLook"), systemImage: "menubar.rectangle") }
+                .tag(SettingsTab.menuBarLook)
             GeneralTab()
                 .tabItem { Label(String(localized: "settings.tab.general"), systemImage: "gearshape") }
                 .tag(SettingsTab.general)
@@ -34,4 +37,4 @@ struct SettingsWindow: View {
 }
 
 /// 设置窗的 Tab 标识(用于从别处跳转,如 Hub → 扩展包)。
-enum SettingsTab: Hashable { case contextMenu, appMenu, general }   // iMenuPeek: sem a aba Pacotes (importação removida)
+enum SettingsTab: Hashable { case contextMenu, appMenu, menuBarLook, general }   // iMenuPeek: sem a aba Pacotes (importação removida)

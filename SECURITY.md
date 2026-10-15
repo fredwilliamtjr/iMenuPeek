@@ -24,6 +24,8 @@ O iMenuPeek é um app **sem sandbox** com uma extensão Finder Sync **com sandbo
 
 - **Acessibilidade (desde a 0.2.0).** O iMenuPeek pede Acessibilidade para o menu do app no cursor (ler o menu de outros apps e interceptar o ⌘ + clique direito). Scripts são processos filhos do app e **herdam** esse poder (sintetizar teclas, clicar e ler a interface de outros apps) — decisão consciente: rode só scripts em que você confia. Pede também Notificações (avisar falhas) e Automação › Finder (navegar na janela do Finder). Não exige Acesso Total ao Disco.
 
+- **Aparência da barra de menus (desde a 0.3.0).** Janelas transparentes atrás dos itens da barra, que ignoram o mouse. O estilo Adaptativo lê o arquivo do papel de parede (sem Gravação de Tela); o formato Dividido lê a posição dos menus e ícones de status pela Acessibilidade.
+
 - **Sem atualização automática.** O Sparkle foi removido; o app não consulta nenhum feed de atualização. Versões novas saem só pelas Releases do GitHub.
 
 - **Sem importação de pacotes.** A aba Pacotes (busca no GitHub, `git clone` e revisão) foi removida da interface na 0.2.0; o app não baixa ações da internet.

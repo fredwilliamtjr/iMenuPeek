@@ -4,7 +4,7 @@
   <h1>iMenuPeek</h1>
 
   <p><strong>Ações próprias no menu de botão direito do Finder — scripts seus, num submenu só.</strong></p>
-  <p>Crie ações em zsh (inline ou em arquivo), escolha quando cada uma aparece e use direto no menu de contexto do Finder. Vem com Copiar caminho, Ocultar / Reexibir, Subir um nível e Novo arquivo — e abre o menu de qualquer app junto do cursor com ⌘ + clique direito.</p>
+  <p>Crie ações em zsh (inline ou em arquivo), escolha quando cada uma aparece e use direto no menu de contexto do Finder. Vem com Copiar caminho, Ocultar / Reexibir, Subir um nível e Novo arquivo — abre o menu de qualquer app junto do cursor com ⌘ + clique direito e dá cor, vidro e formato à barra de menus.</p>
 
   <p>
     <img src="https://img.shields.io/badge/macOS-13.0%2B-000000?style=flat-square&logo=apple&logoColor=white" alt="macOS 13+">
@@ -40,6 +40,7 @@ O iMenuPeek é um app de barra de menus com uma extensão do Finder. Você cria 
 - **Ações suas** — script zsh inline ou em arquivo, ou "abrir com app"; recebe os itens em `$1…$n` e `MENUMATE_PATHS`
 - **Regras** — arquivos, pastas, espaço vazio, tipo de arquivo, mínimo/máximo de itens
 - **Menu do app no cursor** — **⌘ + clique direito** em qualquer lugar abre o menu do app em primeiro plano junto do ponteiro (estilo Menuwhere). Funciona também em apps Java como **IntelliJ, Android Studio e NetBeans**, onde nem o Menuwhere funciona: o iMenuPeek abre o menu real e aciona o item. Configuração na aba **Menu do app** (estado da Acessibilidade, botão de permissão e liga/desliga)
+- **Aparência da barra de menus** — estilos **Sólido**, **Gradiente**, **Vidro** e **Adaptativo** (cor do papel de parede) e formatos **Completo**, **Dividido** e **Notch**, com intensidade, sombra e borda; na aba **Barra de menus**
 - **Teste com amostras** e **histórico de execuções** com saída e erro; aviso quando um script falha
 - **Menu de contexto completo** — vê e desliga Serviços e extensões de outros apps que poluem o botão direito
 - **Ícones acompanham o tema** claro/escuro; interface em **português**, inglês e chinês
@@ -60,10 +61,12 @@ xattr -dr com.apple.quarantine /Applications/iMenuPeek.app
 
 - Clique com o botão direito num arquivo, pasta ou espaço vazio → **iMenuPeek ▸**
 - **⌘ + clique direito** em qualquer lugar → menu do app em primeiro plano no cursor
-- Ícone na barra de menus → **Ajustes**: aba **Menu de contexto** para criar e editar ações e ver o menu completo; aba **Menu do app** para o ⌘ + clique direito
+- Ícone na barra de menus → **Ajustes**: aba **Menu de contexto** para criar e editar ações e ver o menu completo; aba **Menu do app** para o ⌘ + clique direito; aba **Barra de menus** para a aparência da barra
 - **Execuções recentes** mostra o resultado de cada ação
 
 O menu não aparece em `/Applications`, no iCloud Drive nem em pastas gerenciadas por provedores de arquivo (limitação do Finder para extensões).
+
+Se outro app também altera a barra de menus (Thaw, Ice, Bartender…), deixe o estilo dele em **Nenhum** para não sobrepor duas camadas.
 
 ## 🔒 Segurança
 
@@ -86,7 +89,7 @@ Mais em [docs/RELEASING.md](docs/RELEASING.md).
 
 ## 🌱 Origem
 
-Fork do [MenuMate](https://github.com/Hibrielle/menumate), de Hibrielle (MIT), com o histórico preservado. Antes do fork, o código passou por revisão de segurança. Mudanças do iMenuPeek: nome e identidade próprios, cliques autenticados, sem Cut/Paste, sem Sparkle, sem importação de pacotes, tudo no submenu do app, ícones conforme o tema, ação Ocultar / Reexibir, menu do app no cursor (leitura de menus adaptada do [menuanywhere](https://github.com/acsandmann/menuanywhere), MIT — ver [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)) e interface em português. Por compatibilidade com pacotes do MenuMate, ficam o módulo `MenuMateCore`, as variáveis `MENUMATE_*`, a ponte `window.menumate` e o tópico `menumate-pack`. Documentação original em [docs/README-menumate.md](docs/README-menumate.md).
+Fork do [MenuMate](https://github.com/Hibrielle/menumate), de Hibrielle (MIT), com o histórico preservado. Antes do fork, o código passou por revisão de segurança. Mudanças do iMenuPeek: nome e identidade próprios, cliques autenticados, sem Cut/Paste, sem Sparkle, sem importação de pacotes, tudo no submenu do app, ícones conforme o tema, ação Ocultar / Reexibir, aparência da barra de menus (implementação própria inspirada no [Thaw](https://github.com/thaw-app/Thaw); nenhum código copiado), menu do app no cursor (leitura de menus adaptada do [menuanywhere](https://github.com/acsandmann/menuanywhere), MIT — ver [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)) e interface em português. Por compatibilidade com pacotes do MenuMate, ficam o módulo `MenuMateCore`, as variáveis `MENUMATE_*`, a ponte `window.menumate` e o tópico `menumate-pack`. Documentação original em [docs/README-menumate.md](docs/README-menumate.md).
 
 ## 👨‍👩‍👧 Família Peek
 
