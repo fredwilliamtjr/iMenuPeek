@@ -54,8 +54,21 @@ class FinderSync: FIFinderSync {
 
     // MARK: - 菜单
 
+    override var toolbarItemName: String { Brand.name }
+
+    override var toolbarItemToolTip: String { String(localized: "ext.toolbar.tooltip") }
+
+    override var toolbarItemImage: NSImage {
+        let icon = NSImage(systemSymbolName: Brand.menuSymbol, accessibilityDescription: Brand.name)
+            ?? NSImage(named: NSImage.actionTemplateName)
+            ?? NSImage(size: NSSize(width: 18, height: 18))
+        icon.isTemplate = true
+        return icon
+    }
+
     override func menu(for menuKind: FIMenuKind) -> NSMenu? {
-        guard menuKind == .contextualMenuForItems || menuKind == .contextualMenuForContainer else {
+        guard menuKind == .contextualMenuForItems || menuKind == .contextualMenuForContainer
+                || menuKind == .toolbarItemMenu else {
             return nil
         }
         guard Date().timeIntervalSince(lastHeartbeat) < 10 else {
@@ -69,6 +82,10 @@ class FinderSync: FIFinderSync {
             requestSnapshot()   // 主 App 在跑（心跳新鲜）但快照未达：催一份，下次右键即可用
             return singleItemMenu(title: String(localized: "ext.loadingMenu"), enabled: false)
         }
+        if menuKind == .toolbarItemMenu {
+            return toolbarMenu(snapshot: snap)
+        }
+
         let context: MatchContext
         if menuKind == .contextualMenuForContainer {
             guard let target = FIFinderSyncController.default().targetedURL() else { return nil }
@@ -91,7 +108,43 @@ class FinderSync: FIFinderSync {
         pendingRequests.removeAll()
         nextTag = 1
         let menu = NSMenu(title: "")
-        specs.forEach { menu.addItem(makeItem($0, context: context, iconImages: snap.iconImages)) }
+        let paths = contextPaths(context)
+        specs.forEach { menu.addItem(makeItem($0, paths: paths, iconImages: snap.iconImages)) }
+        return menu
+    }
+
+    private func toolbarMenu(snapshot: ExtensionSnapshot) -> NSMenu {
+        pendingRequests.removeAll()
+        nextTag = 1
+        let menu = NSMenu(title: Brand.name)
+        let folderActions = MenuBuilder.buildToolbar(snapshot, target: .folder)
+        if !folderActions.isEmpty {
+            menu.addItem(withTitle: String(localized: "ext.toolbar.folder"), action: nil, keyEquivalent: "")
+            for spec in folderActions {
+                menu.addItem(makeItem(spec, paths: [], iconImages: snapshot.iconImages, toolbarTarget: .folder))
+            }
+        }
+
+        let nativeSelection = FIFinderSyncController.default().selectedItemURLs() ?? []
+        let selection = nativeSelection.allSatisfy(\.isFileURL) ? nativeSelection : []
+        if selection.count > IPC.maxPaths {
+            if !menu.items.isEmpty { menu.addItem(.separator()) }
+            menu.addItem(withTitle: String(format: String(localized: "ext.tooManyItems"), IPC.maxPaths),
+                         action: nil, keyEquivalent: "")
+        } else {
+            let selectionActions = MenuBuilder.buildToolbar(snapshot, target: .selection, selection: selection)
+            if !selectionActions.isEmpty {
+                if !menu.items.isEmpty { menu.addItem(.separator()) }
+                menu.addItem(withTitle: String(localized: "ext.toolbar.selection"), action: nil, keyEquivalent: "")
+                let paths = selection.map(\.path)
+                for spec in selectionActions {
+                    menu.addItem(makeItem(spec, paths: paths, iconImages: snapshot.iconImages, toolbarTarget: .selection))
+                }
+            }
+        }
+        if menu.items.isEmpty {
+            return singleItemMenu(title: String(localized: "ext.toolbar.noActions"), enabled: false)
+        }
         return menu
     }
 
@@ -105,8 +158,8 @@ class FinderSync: FIFinderSync {
         return menu
     }
 
-    private func makeItem(_ spec: MenuItemSpec, context: MatchContext,
-                          iconImages: [String: String]) -> NSMenuItem {
+    private func makeItem(_ spec: MenuItemSpec, paths: [String], iconImages: [String: String],
+                          toolbarTarget: FinderToolbarTarget? = nil) -> NSMenuItem {
         let hasAction = spec.request != nil
         let item = NSMenuItem(title: spec.title,
                               action: hasAction ? #selector(menuItemClicked(_:)) : nil,
@@ -123,7 +176,8 @@ class FinderSync: FIFinderSync {
             item.image = themedSymbol(symbol)
         }
         if var request = spec.request {
-            request.paths = contextPaths(context)
+            request.paths = paths
+            request.finderToolbarTarget = toolbarTarget
             if let payload = try? request.encodedString() {
                 let tag = nextTag
                 nextTag += 1
@@ -133,7 +187,9 @@ class FinderSync: FIFinderSync {
         }
         if !spec.children.isEmpty {
             let sub = NSMenu(title: spec.title)
-            spec.children.forEach { sub.addItem(makeItem($0, context: context, iconImages: iconImages)) }
+            spec.children.forEach {
+                sub.addItem(makeItem($0, paths: paths, iconImages: iconImages, toolbarTarget: toolbarTarget))
+            }
             item.submenu = sub
         }
         return item

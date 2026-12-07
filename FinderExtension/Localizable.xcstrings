@@ -22,6 +22,34 @@
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "菜单加载中…" } }
       }
     },
+    "ext.toolbar.folder" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Current Folder" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Pasta aberta" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "当前文件夹" } }
+      }
+    },
+    "ext.toolbar.noActions" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "No iMenuPeek actions available" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Nenhuma ação do iMenuPeek disponível" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "没有可用的 iMenuPeek 操作" } }
+      }
+    },
+    "ext.toolbar.selection" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Selected Items" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Itens selecionados" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "所选项目" } }
+      }
+    },
+    "ext.toolbar.tooltip" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Show iMenuPeek actions for this Finder window" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Mostrar ações do iMenuPeek nesta janela do Finder" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "显示此访达窗口的 iMenuPeek 操作" } }
+      }
+    },
     "ext.tooManyItems" : {
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Too many items selected (>%lld). Select fewer." } },

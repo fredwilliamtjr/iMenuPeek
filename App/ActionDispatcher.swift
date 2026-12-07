@@ -17,6 +17,14 @@ final class ActionDispatcher {
               request.paths.count <= IPC.maxPaths,
               let action = AppState.shared.config.actions.first(where: { $0.id == request.actionID }),
               action.isEnabled else { return }
+        if let target = request.finderToolbarTarget {
+            guard (target == .folder) == (action.matching.targets == .container) else { return }
+            if request.paths.isEmpty {
+                resolveToolbarRequest(request, target: target, title: action.displayTitle)
+                return
+            }
+        }
+
         let urls = request.paths.map { URL(fileURLWithPath: $0) }
         // 接受符号链接：脚本拿到的是符号链接路径本身，与 Finder 呈现选中项的方式一致；不是越权（用户脚本本就有用户的文件权限）
         guard urls.allSatisfy({ FileManager.default.fileExists(atPath: $0.path) }) else { return }
@@ -25,7 +33,13 @@ final class ActionDispatcher {
             guard urls.count == 1, let url = urls.first else { return }
             context = .container(url)
         } else { context = .items(urls) }
-        guard RuleMatcher.matches(rule: action.matching, context: context) else { return }
+        guard RuleMatcher.matches(rule: action.matching, context: context) else {
+            if request.finderToolbarTarget == .selection {
+                let failure = FinderToolbarContext.Failure.selectionDoesNotMatch
+                Notifier.showFailure(action.displayTitle, failure.localizedDescription)
+            }
+            return
+        }
         switch action.variants {
         case .fixed(let values): guard let variant = request.variant, values.contains(variant) else { return }
         case .directoryListing(let path):
@@ -38,5 +52,20 @@ final class ActionDispatcher {
             return
         }
         runner.run(action: action, variant: request.variant, urls: urls)
+    }
+
+    private func resolveToolbarRequest(_ request: ActionRequest, target: FinderToolbarTarget, title: String) {
+        Task {
+            do {
+                let paths = try await Task.detached(priority: .userInitiated) {
+                    try FinderToolbarContext.readPaths(for: target)
+                }.value
+                var resolved = request
+                resolved.paths = paths
+                dispatch(resolved)
+            } catch {
+                Notifier.showFailure(title, error.localizedDescription)
+            }
+        }
     }
 }

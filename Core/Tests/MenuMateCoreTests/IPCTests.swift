@@ -20,6 +20,18 @@ final class IPCTests: XCTestCase {
         XCTAssertEqual(try ActionRequest.decode(try request.encodedString()).paths, [])
     }
 
+    func testFinderToolbarTargetRoundTripAndLegacyRequests() throws {
+        let request = ActionRequest(actionID: UUID(), variant: "Texto.txt", paths: [], finderToolbarTarget: .folder)
+        XCTAssertEqual(try ActionRequest.decode(try request.encodedString()), request)
+
+        let legacy = """
+        {"actionID":"\(request.actionID.uuidString)","paths":["/tmp/file"]}
+        """
+        let decoded = try ActionRequest.decode(legacy)
+        XCTAssertNil(decoded.finderToolbarTarget)
+        XCTAssertEqual(decoded.paths, ["/tmp/file"])
+    }
+
     func testNotificationNamesAreStable() {
         XCTAssertEqual(IPC.actionNotification, "com.smartfull.imenupeek.action")
         XCTAssertEqual(IPC.heartbeatNotification, "com.smartfull.imenupeek.heartbeat")

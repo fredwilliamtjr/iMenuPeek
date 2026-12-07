@@ -46,7 +46,7 @@ public enum MenuBuilder {
         var top: [MenuItemSpec] = []
         var grouped: [MenuItemSpec] = []
         for action in RuleMatcher.visibleActions(in: input.config, context: input.context) {
-            guard let spec = spec(for: action, input: input) else { continue }
+            guard let spec = spec(for: action, listings: input.variantListings, language: input.language) else { continue }
             // "MenuMate" 分组节点固定排在最后；sortOrder 只决定各层内部顺序
             if action.placement == .submenu { grouped.append(spec) } else { top.append(spec) }
         }
@@ -56,8 +56,31 @@ public enum MenuBuilder {
         return top
     }
 
-    private static func spec(for action: MenuAction, input: MenuBuildInput) -> MenuItemSpec? {
-        let localizedTitle = action.title(in: input.language)
+    /// A barra tem ações da pasta aberta e dos itens selecionados, mesmo quando o
+    /// File Provider não expõe a seleção. O app valida os caminhos antes de executar.
+    public static func buildToolbar(_ snapshot: ExtensionSnapshot, target: FinderToolbarTarget,
+                                    selection: [URL] = []) -> [MenuItemSpec] {
+        let resolved = RuleMatcher.resolve(context: .items(selection))
+        let canFilter: Bool
+        if case .items(let items) = resolved {
+            canFilter = !items.isEmpty && items.allSatisfy(\.isAvailable)
+        } else {
+            canFilter = false
+        }
+        let language = snapshot.language ?? LocalizedText.language
+        return snapshot.config.actions
+            .filter { action in
+                guard action.isEnabled, (action.matching.targets == .container) == (target == .folder) else {
+                    return false
+                }
+                return target == .folder || !canFilter || RuleMatcher.evaluate(rule: action.matching, context: resolved) == .matched
+            }
+            .sorted { $0.sortOrder < $1.sortOrder }
+            .compactMap { spec(for: $0, listings: snapshot.variantListings, language: language) }
+    }
+
+    private static func spec(for action: MenuAction, listings: [UUID: [String]], language: String) -> MenuItemSpec? {
+        let localizedTitle = action.title(in: language)
         let symbol: String?
         if case .symbol(let s) = action.icon { symbol = s } else { symbol = nil }   // imageFile 图标渲染推迟到 v2；v1 仅 SF Symbol
         let variantValues: [String]?
@@ -66,7 +89,7 @@ public enum MenuBuilder {
         case .directoryListing:
             // [] 含义二选一：(a) 调用方没为该动作跑 prepareListings (b) 目录确实为空。两者都整体隐藏该动作。
             // 调用方必须用同一份 config 先调 prepareListings(config:base:) 再调 build()。
-            variantValues = input.variantListings[action.id] ?? []
+            variantValues = listings[action.id] ?? []
         case nil: variantValues = nil
         }
         if let values = variantValues {

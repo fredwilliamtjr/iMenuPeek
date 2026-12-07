@@ -60,11 +60,12 @@ xattr -dr com.apple.quarantine /Applications/iMenuPeek.app
 ## ⚙️ Como usar
 
 - Clique com o botão direito num arquivo, pasta ou espaço vazio → **iMenuPeek ▸**
+- Clique em **iMenuPeek** na barra de ferramentas do Finder para acessar ações da pasta aberta e dos itens selecionados
 - **⌘ + clique direito** em qualquer lugar → menu do app em primeiro plano no cursor
 - Ícone na barra de menus → **Ajustes**: aba **Menu de contexto** para criar e editar ações e ver o menu completo; aba **Menu do app** para o ⌘ + clique direito; aba **Barra de menus** para a aparência da barra
 - **Execuções recentes** mostra o resultado de cada ação
 
-O menu não aparece em `/Applications`, no iCloud Drive nem em pastas gerenciadas por provedores de arquivo (limitação do Finder para extensões).
+Use o botão da barra de ferramentas em **Mesa**, **Documentos** e outras pastas no **iCloud Drive**, onde o Finder pode omitir as ações no menu de contexto. A barra usa **Automação › Finder** para identificar a pasta aberta e, quando necessário, consultar a seleção. Se o botão estiver oculto, verifique **Mais Itens (»)** ou **Visualizar → Personalizar Barra de Ferramentas** no Finder.
 
 Se outro app também altera a barra de menus (Thaw, Ice, Bartender…), deixe o estilo dele em **Nenhum** para não sobrepor duas camadas.
 

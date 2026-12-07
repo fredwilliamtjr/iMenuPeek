@@ -1101,6 +1101,41 @@
         }
       }
     },
+    "finderToolbar.automationUnavailable": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Grant Finder automation permission in the iMenuPeek setup." } },
+        "pt-BR": { "stringUnit": { "state": "translated", "value": "Conceda a permissão de Automação › Finder na configuração do iMenuPeek." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "请在 iMenuPeek 设置中授予访达自动化权限。" } }
+      }
+    },
+    "finderToolbar.folderUnavailable": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Open a folder in Finder and try again." } },
+        "pt-BR": { "stringUnit": { "state": "translated", "value": "Abra uma pasta no Finder e tente novamente." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "请在访达中打开一个文件夹后重试。" } }
+      }
+    },
+    "finderToolbar.selectionUnavailable": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Select one or more files or folders in Finder and try again." } },
+        "pt-BR": { "stringUnit": { "state": "translated", "value": "Selecione um ou mais arquivos ou pastas no Finder e tente novamente." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "请在访达中选择文件或文件夹后重试。" } }
+      }
+    },
+    "finderToolbar.selectionDoesNotMatch": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "The selected items do not match this action." } },
+        "pt-BR": { "stringUnit": { "state": "translated", "value": "Os itens selecionados não atendem às condições desta ação." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "所选项目不符合此操作的条件。" } }
+      }
+    },
+    "finderToolbar.tooManyItems": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Too many items selected. Select fewer items and try again." } },
+        "pt-BR": { "stringUnit": { "state": "translated", "value": "Itens demais selecionados. Selecione menos itens e tente novamente." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "所选项目过多。请选择更少的项目后重试。" } }
+      }
+    },
     "general.cancel": {
       "localizations": {
         "en": {
@@ -2558,19 +2593,19 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Known dead zones: /Applications, iCloud Drive, and File Provider managed folders"
+            "value": "Context menu may omit actions in /Applications, iCloud Drive, and File Provider folders"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pontos cegos conhecidos: /Applications, iCloud Drive e pastas gerenciadas pelo File Provider"
+            "value": "O menu de contexto pode omitir ações em /Applications, iCloud Drive e pastas de provedores de arquivos"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "已知死区:/Applications、iCloud Drive 及 File Provider 托管目录"
+            "value": "右键菜单在 /Applications、iCloud Drive 或文件提供程序目录中可能不显示扩展操作"
           }
         }
       }
@@ -2580,19 +2615,19 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "└ Finder does not load third-party extensions in these folders — a system limitation"
+            "value": "└ Use the iMenuPeek button in the Finder toolbar in these folders."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "└ O Finder não carrega extensões de terceiros nessas pastas — limitação do sistema"
+            "value": "└ Nessas pastas, use o botão iMenuPeek na barra de ferramentas do Finder."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "└ 这些目录下 Finder 不加载第三方扩展,属系统限制"
+            "value": "└ 在这些目录中，请使用访达工具栏上的 iMenuPeek 按钮。"
           }
         }
       }

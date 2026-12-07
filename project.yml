@@ -14,7 +14,7 @@ settings:
     # 版本默认值;发布时 scripts/release.sh 用 tag 覆盖 MARKETING_VERSION + 单调的 CURRENT_PROJECT_VERSION,
     # 经下方 Info.plist 的 $(MARKETING_VERSION)/$(CURRENT_PROJECT_VERSION) 注入。
     # iMenuPeek 不带自动更新(Sparkle 已移除):新版本只经 GitHub Releases 发布。
-    MARKETING_VERSION: "0.3.0"
+    MARKETING_VERSION: "0.3.1"
     CURRENT_PROJECT_VERSION: "1"
     # 签名由 Local.xcconfig 控制（默认 ad-hoc；正式分发用 Developer ID）
 targets:
@@ -42,7 +42,7 @@ targets:
         LSUIElement: true
         # 「前往上一层级目录 / 前往所在目录」等预设用 osascript 控制 Finder 做同窗导航；
         # 主 App 非沙盒，发 Apple Event 需声明此用途串，否则 macOS 自动化授权会被静默拒。
-        NSAppleEventsUsageDescription: "O iMenuPeek controla o Finder nas ações do menu de botão direito que você ativar, para navegar na própria janela (como \"Subir um nível\")."
+        NSAppleEventsUsageDescription: "O iMenuPeek usa o Finder para identificar a pasta aberta e os itens selecionados, e para navegar na janela em ações como \"Subir um nível\"."
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.smartfull.imenupeek

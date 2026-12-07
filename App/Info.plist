@@ -23,6 +23,6 @@
 	<key>LSUIElement</key>
 	<true/>
 	<key>NSAppleEventsUsageDescription</key>
-	<string>O iMenuPeek controla o Finder nas ações do menu de botão direito que você ativar, para navegar na própria janela (como "Subir um nível").</string>
+	<string>O iMenuPeek usa o Finder para identificar a pasta aberta e os itens selecionados, e para navegar na janela em ações como "Subir um nível".</string>
 </dict>
 </plist>

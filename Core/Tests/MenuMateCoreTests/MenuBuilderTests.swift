@@ -61,6 +61,32 @@ final class MenuBuilderTests: XCTestCase {
         XCTAssertEqual(newFile?.children.map(\.title), ["文本.txt", "Markdown.md"])
     }
 
+    func testToolbarOffersFolderAndSelectionActionsEvenWithoutFinderURLs() throws {
+        var config = MenuConfig.defaultSeed()
+        let newFile = try XCTUnwrap(config.actions.first { $0.presetKey == "new-file" })
+        let toggleHidden = try XCTUnwrap(config.actions.first { $0.presetKey == "toggle-hidden" })
+        let copyIndex = try XCTUnwrap(config.actions.firstIndex { $0.presetKey == "copy-path" })
+        config.actions[copyIndex].isEnabled = false
+        let snapshot = ExtensionSnapshot(config: config, variantListings: [newFile.id: ["Texto.txt"]])
+        let folder = MenuBuilder.buildToolbar(snapshot, target: .folder)
+        let selection = MenuBuilder.buildToolbar(snapshot, target: .selection)
+
+        XCTAssertEqual(folder.first?.children.first?.request?.actionID, newFile.id)
+        XCTAssertEqual(folder.first?.children.first?.request?.variant, "Texto.txt")
+        XCTAssertTrue(selection.contains { $0.request?.actionID == toggleHidden.id })
+        XCTAssertFalse(selection.contains { $0.request?.actionID == config.actions[copyIndex].id })
+        XCTAssertFalse(selection.contains { $0.title == newFile.displayTitle })
+        XCTAssertFalse(folder.contains { $0.request?.actionID == toggleHidden.id })
+    }
+
+    func testToolbarFiltersKnownSelectionUsingTheSameRulesAsTheContextMenu() throws {
+        let config = fixedVariantConfig(["png"])
+        let snapshot = ExtensionSnapshot(config: config, variantListings: [:])
+
+        XCTAssertEqual(MenuBuilder.buildToolbar(snapshot, target: .selection, selection: [file]).count, 1)
+        XCTAssertTrue(MenuBuilder.buildToolbar(snapshot, target: .selection, selection: [dir]).isEmpty)
+    }
+
     func testEmptyVariantsHidesAction() {
         let seed = MenuConfig.defaultSeed()
         // 不注入 listings → directoryListing 类动作（新建文件）应整体隐藏

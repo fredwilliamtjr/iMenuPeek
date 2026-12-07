@@ -11,13 +11,22 @@ public enum IPC {
     public static let maxPaths = 1000
 }
 
-public struct ActionRequest: Codable, Equatable {
+public enum FinderToolbarTarget: String, Codable, Sendable {
+    case folder
+    case selection
+}
+
+public struct ActionRequest: Codable, Equatable, Sendable {
     public var actionID: UUID
     public var variant: String?
     public var paths: [String]
+    /// Escopo da ação na barra. Se paths estiver vazio, o app consulta o Finder.
+    public var finderToolbarTarget: FinderToolbarTarget?
 
-    public init(actionID: UUID, variant: String? = nil, paths: [String]) {
+    public init(actionID: UUID, variant: String? = nil, paths: [String],
+                finderToolbarTarget: FinderToolbarTarget? = nil) {
         self.actionID = actionID; self.variant = variant; self.paths = paths
+        self.finderToolbarTarget = finderToolbarTarget
     }
 
     public func encodedString() throws -> String {
